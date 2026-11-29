@@ -29,6 +29,16 @@ import 'package:pick_me/features/trip_history/presentation/screens/trip_history_
 import 'package:pick_me/features/trip_planning/data/repos/place_repo.dart';
 import 'package:pick_me/features/trip_planning/logic/cubit/trip_planning_cubit.dart';
 import 'package:pick_me/features/trip_planning/logic/planner_service.dart';
+import 'features/trip_planning/data/repos/place_repo.dart';
+import 'features/trip_planning/logic/cubit/trip_planning_cubit.dart';
+import 'package:pick_me/features/admin/admin_main_screen.dart';
+import 'features/trip_planning/logic/planner_service.dart';
+import 'package:pick_me/features/admin/destinations/logic/cubit/destinations_cubit.dart';
+import 'package:pick_me/features/admin/dashboard/presentation/screens/admin_dashboard_screen.dart';
+import 'package:pick_me/features/admin/destinations/presentation/screens/destinations_screen.dart';
+import 'package:pick_me/features/admin/destinations/presentation/screens/destination_form_screen.dart';
+import 'package:pick_me/features/admin/categories/data/repos/categories_repo.dart';
+import 'package:pick_me/features/admin/categories/logic/cubit/categories_cubit.dart';
 
 class PickMeApp extends StatelessWidget {
   const PickMeApp({super.key});
@@ -53,22 +63,37 @@ class PickMeApp extends StatelessWidget {
               create: (context) => TripRequestCubit(),
             ),
 
-            BlocProvider(
-              create: (context) => PlannerCubit(
-                placeRepository: PlaceRepository(
-                  supabase: Supabase.instance.client,
-                ),
-                plannerService: PlannerService(),
+          BlocProvider(
+            create: (context) => CategoriesCubit(
+              repository: CategoriesRepository(
+                supabase: Supabase.instance.client,
               ),
             ),
+          ),
+
+          BlocProvider(
+            create: (context) => PlannerCubit(
+              placeRepository: PlaceRepository(
+                supabase: Supabase.instance.client,
+              ),
+            ),
+          ),
+          BlocProvider(create: (context) => DestinationsCubit()),
+        ],
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          routes: {
+            '/login': (context) => LoginScreen(),
 
             BlocProvider(
               create: (context) => DestinationsCubit(),
             ),
           ],
 
-          child: MaterialApp(
-            debugShowCheckedModeBanner: false,
+            '/home': (context) {
+              final userName =
+                  ModalRoute.of(context)!.settings.arguments as String? ??
+                  'User';
 
             home: SplashScreen(),
 

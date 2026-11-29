@@ -9,7 +9,14 @@ class AuthButton extends StatelessWidget {
   IconData? icon;
   String text;
   void Function()? onPressed;
-   AuthButton({super.key,required this.onPressed,required this.text,required this.color,this.icon,this.textColor});
+  AuthButton({
+    super.key,
+    required this.onPressed,
+    required this.text,
+    required this.color,
+    this.icon,
+    this.textColor,
+  });
 
   @override
   Widget build(BuildContext context) {

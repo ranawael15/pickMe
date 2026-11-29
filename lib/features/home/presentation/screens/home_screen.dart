@@ -57,9 +57,7 @@ class HomeScreen extends StatelessWidget {
 
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const BudgetScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => const BudgetScreen()),
     );
   }
 
@@ -161,7 +159,7 @@ class HomeScreen extends StatelessWidget {
         child: Stack(
           children: [
             SingleChildScrollView(
-              padding: const EdgeInsets.all(22),
+              padding: const EdgeInsets.fromLTRB(22, 22, 22, 100),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -278,9 +276,10 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
 
+            // Fixed Feedback Floating Action Button.
             Positioned(
-              right: 0,
-              bottom: 120,
+              right: 20,
+              bottom: 20,
               child: FeedbackFloatingButton(
                 onPressed: () {
                   openUsersFeedback(context);
@@ -407,3 +406,61 @@ class DestinationCard extends StatelessWidget {
     );
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

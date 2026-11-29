@@ -63,10 +63,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Container(
               padding: EdgeInsets.all(5),
               decoration: BoxDecoration(
-                color: Color(0xffEBDEC7),
-                borderRadius: BorderRadius.circular(20)
-                
-                
+                  color: Color(0xffEBDEC7),
+                  borderRadius: BorderRadius.circular(20)
+
+
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
