@@ -1,16 +1,23 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:provider/provider.dart';
+
+import 'package:pick_me/features/auth/logic/provider/auth_provider.dart';
+import 'package:pick_me/features/auth/presentation/screens/login_screen.dart';
 
 import '../../trip_request/logic/cubit/trip_request_cubit.dart';
 import '../feedback_floating_button.dart';
 import 'budget_screen.dart';
+
 import '../../../feedback/presentation/screens/users_feedback_screen.dart';
 
 class HomeScreen extends StatelessWidget {
-  final String userName;
 
-  const HomeScreen({super.key, required this.userName});
+  const HomeScreen({
+    super.key,
+  });
 
   static const Color backgroundColor = Color(0xFFFFF8F4);
   static const Color yellowColor = Color(0xFFF8D967);
@@ -54,7 +61,76 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  // Open Users Feedback Screen.
+  Future<void> logout(BuildContext context) async {
+    final shouldLogout = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: backgroundColor,
+          title: const Text(
+            'Logout',
+            style: TextStyle(
+              color: darkBrown,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          content: const Text(
+            'Are you sure you want to logout?',
+            style: TextStyle(color: secondaryBrown),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, false);
+              },
+              child: const Text(
+                'Cancel',
+                style: TextStyle(color: secondaryBrown),
+              ),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, true);
+              },
+              child: const Text(
+                'Logout',
+                style: TextStyle(
+                  color: Colors.red,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldLogout != true) return;
+
+    try {
+      await Supabase.instance.client.auth.signOut();
+
+      if (!context.mounted) return;
+
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(
+          builder: (context) => LoginScreen(),
+        ),
+            (route) => false,
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Logout failed: $e'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  }
+
   void openUsersFeedback(BuildContext context) {
     Navigator.push(
       context,
@@ -76,6 +152,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authProvider = Provider.of<AuthProvider>(context);
     return Scaffold(
       backgroundColor: backgroundColor,
       body: SafeArea(
@@ -90,7 +167,10 @@ class HomeScreen extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          'Morning, $userName! 👋',
+                          'Morning, ${authProvider.user
+                              ?.userMetadata?['full_name']
+                              ?.toString()
+                              .trim()}! 👋',
                           style: const TextStyle(
                             color: darkBrown,
                             fontSize: 21,
@@ -98,9 +178,32 @@ class HomeScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const CircleAvatar(
+
+                      CircleAvatar(
                         backgroundColor: yellowColor,
-                        child: Icon(Icons.person, color: darkBrown),
+                        child: IconButton(
+                          icon: const Icon(
+                            Icons.person,
+                            color: darkBrown,
+                          ),
+                          onPressed: () {
+                            Navigator.pushNamed(
+                              context,
+                              '/profile',
+                            );
+                          },
+                        ),
+                      ),
+
+                      const SizedBox(width: 8),
+
+                      IconButton(
+                        onPressed: () => logout(context),
+                        tooltip: 'Logout',
+                        icon: const Icon(
+                          Icons.logout,
+                          color: darkBrown,
+                        ),
                       ),
                     ],
                   ),
