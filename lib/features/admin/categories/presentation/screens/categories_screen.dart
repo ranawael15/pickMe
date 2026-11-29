@@ -135,10 +135,10 @@ class _CategoriesView extends StatelessWidget {
   }
 
   Widget _buildContent(
-    BuildContext context,
-    CategoriesState state,
-    List<CategoryModel> categories,
-  ) {
+      BuildContext context,
+      CategoriesState state,
+      List<CategoryModel> categories,
+      ) {
     if (state.isLoading && state.categories.isEmpty) {
       return const Center(
         child: CircularProgressIndicator(color: CategoriesScreen.primary),

@@ -24,14 +24,14 @@ class CategoriesState {
     return categories.where((category) {
       final matchesSearch =
           searchQuery.trim().isEmpty ||
-          category.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
-          (category.description ?? '').toLowerCase().contains(
-            searchQuery.toLowerCase(),
-          );
+              category.name.toLowerCase().contains(searchQuery.toLowerCase()) ||
+              (category.description ?? '').toLowerCase().contains(
+                searchQuery.toLowerCase(),
+              );
 
       final matchesDestination =
           selectedDestinationId == null ||
-          category.destinationIds.contains(selectedDestinationId);
+              category.destinationIds.contains(selectedDestinationId);
 
       return matchesSearch && matchesDestination;
     }).toList();

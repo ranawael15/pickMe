@@ -317,20 +317,20 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
                       ),
                       child: _isSaving
                           ? const SizedBox(
-                              width: 22,
-                              height: 22,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: dark,
-                              ),
-                            )
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: dark,
+                        ),
+                      )
                           : Text(
-                              _isEditing ? 'Update Category' : 'Save Category',
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
+                        _isEditing ? 'Update Category' : 'Save Category',
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
                   ),
 

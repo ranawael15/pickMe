@@ -8,7 +8,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:pick_me/features/trip_planning/logic/planner_service.dart';
 
-import 'package:pick_me/features/admin/home_admin.dart';
 import 'package:pick_me/features/admin/profile/admin_profile.dart';
 import 'package:pick_me/features/admin/dashboard/presentation/screens/admin_dashboard_screen.dart';
 
@@ -98,8 +97,6 @@ class PickMeApp extends StatelessWidget {
               '/register': (context) => RegisterScreen(),
 
               '/home': (context) => const HomeScreen(),
-
-              '/admin': (context) => HomeAdmin(),
 
               '/profile': (context) => const ProfileScreen(),
 
