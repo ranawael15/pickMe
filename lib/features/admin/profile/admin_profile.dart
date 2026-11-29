@@ -68,7 +68,10 @@ class _AdminProfileState extends State<AdminProfile> {
                     radius: 50,
                     child: Icon(Icons.person,size: 80,color: Colors.brown,),
                   ),
-                  Text(authProvider.user!.userMetadata?['full_name']!.toString().trim()??"",style: TextStyle(fontSize: 25,fontWeight: .bold)),
+                  Text(authProvider.user
+                      ?.userMetadata?['full_name']
+                      ?.toString()
+                      .trim()??"",style: TextStyle(fontSize: 25,fontWeight: .bold)),
                   AuthButton(onPressed:(){
                     Navigator.push(
                       context,

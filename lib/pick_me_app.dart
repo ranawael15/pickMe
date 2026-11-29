@@ -2,16 +2,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:pick_me/features/trip_planning/logic/planner_service.dart';
+import 'package:pick_me/features/admin/places/logic/cubit/places_cubit.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'package:pick_me/features/trip_planning/logic/planner_service.dart';
 
 import 'package:pick_me/features/admin/home_admin.dart';
 import 'package:pick_me/features/admin/profile/admin_profile.dart';
 import 'package:pick_me/features/admin/dashboard/presentation/screens/admin_dashboard_screen.dart';
+
 import 'package:pick_me/features/admin/destinations/logic/cubit/destinations_cubit.dart';
 import 'package:pick_me/features/admin/destinations/presentation/screens/destinations_screen.dart';
 import 'package:pick_me/features/admin/destinations/presentation/screens/destination_form_screen.dart';
+
 import 'package:pick_me/features/admin/categories/data/repos/categories_repo.dart';
 import 'package:pick_me/features/admin/categories/logic/cubit/categories_cubit.dart';
 
@@ -75,6 +79,11 @@ class PickMeApp extends StatelessWidget {
 
             BlocProvider(
               create: (context) => DestinationsCubit(),
+            ),
+
+            // Places Cubit
+            BlocProvider(
+              create: (context) => PlacesCubit(),
             ),
           ],
 
