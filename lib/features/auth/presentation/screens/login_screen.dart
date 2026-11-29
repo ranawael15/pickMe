@@ -61,7 +61,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
       Navigator.pushNamedAndRemoveUntil(
         context,
-        isAdmin ? '/admin' : '/home',
+        isAdmin ? '/admin_dashboard' : '/home',
             (route) => false,
       );
 
