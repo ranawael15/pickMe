@@ -16,8 +16,8 @@ class DestinationsState {
 
     return destinations.where((destination) {
       return destination.name.toLowerCase().contains(
-            searchQuery.toLowerCase(),
-          ) ||
+        searchQuery.toLowerCase(),
+      ) ||
           destination.region.toLowerCase().contains(searchQuery.toLowerCase());
     }).toList();
   }

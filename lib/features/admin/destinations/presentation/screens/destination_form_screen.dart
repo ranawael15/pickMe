@@ -199,16 +199,16 @@ class _DestinationFormScreenState extends State<DestinationFormScreen> {
               value: selectedRegion,
               decoration: _inputDecoration('Select region'),
               items:
-                  const [
-                    'Greater Cairo',
-                    'North Coast',
-                    'South Sinai',
-                    'Upper Egypt',
-                    'Red Sea',
-                    'Other',
-                  ].map((region) {
-                    return DropdownMenuItem(value: region, child: Text(region));
-                  }).toList(),
+              const [
+                'Greater Cairo',
+                'North Coast',
+                'South Sinai',
+                'Upper Egypt',
+                'Red Sea',
+                'Other',
+              ].map((region) {
+                return DropdownMenuItem(value: region, child: Text(region));
+              }).toList(),
               onChanged: (value) {
                 if (value != null) {
                   setState(() => selectedRegion = value);
@@ -244,13 +244,13 @@ class _DestinationFormScreenState extends State<DestinationFormScreen> {
                 return null;
               },
               decoration:
-                  _inputDecoration(
-                    'Describe highlights, historic temples, Nile cruises...',
-                  ).copyWith(
-                    counterText: '',
-                    alignLabelWithHint: true,
-                    contentPadding: const EdgeInsets.all(17),
-                  ),
+              _inputDecoration(
+                'Describe highlights, historic temples, Nile cruises...',
+              ).copyWith(
+                counterText: '',
+                alignLabelWithHint: true,
+                contentPadding: const EdgeInsets.all(17),
+              ),
             ),
 
             const SizedBox(height: 20),

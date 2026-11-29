@@ -107,23 +107,23 @@ class DestinationsScreen extends StatelessWidget {
                 Expanded(
                   child: destinations.isEmpty
                       ? const Center(
-                          child: Text(
-                            'No destinations found',
-                            style: TextStyle(color: muted),
-                          ),
-                        )
+                    child: Text(
+                      'No destinations found',
+                      style: TextStyle(color: muted),
+                    ),
+                  )
                       : ListView.builder(
-                          padding: const EdgeInsets.fromLTRB(22, 0, 22, 25),
-                          itemCount: destinations.length,
-                          itemBuilder: (context, index) {
-                            final destination = destinations[index];
+                    padding: const EdgeInsets.fromLTRB(22, 0, 22, 25),
+                    itemCount: destinations.length,
+                    itemBuilder: (context, index) {
+                      final destination = destinations[index];
 
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: 17),
-                              child: _destinationCard(context, destination),
-                            );
-                          },
-                        ),
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 17),
+                        child: _destinationCard(context, destination),
+                      );
+                    },
+                  ),
                 ),
               ],
             );

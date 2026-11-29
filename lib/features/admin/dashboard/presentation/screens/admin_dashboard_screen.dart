@@ -1,9 +1,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pick_me/features/admin/profile/admin_profile.dart';
-import 'package:pick_me/features/auth/logic/provider/auth_provider.dart';
-import 'package:provider/provider.dart';
 
 import '../../../destinations/logic/cubit/destinations_cubit.dart';
 
@@ -23,8 +20,6 @@ class AdminDashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final authProvider = Provider.of<AuthProvider>(context);
-
     final destinations =
         context.watch<DestinationsCubit>().state.destinations;
 
@@ -36,23 +31,20 @@ class AdminDashboardScreen extends StatelessWidget {
           children: [
             Row(
               children: [
-                Expanded(
+                const Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Welcome,${authProvider.user
-                            ?.userMetadata?['full_name']
-                            ?.toString()
-                            .trim()}',
-                        style: const TextStyle(
+                        'Welcome, Admin',
+                        style: TextStyle(
                           fontSize: 27,
                           fontWeight: FontWeight.bold,
                           color: dark,
                         ),
                       ),
-                      const SizedBox(height: 5),
-                      const Text(
+                      SizedBox(height: 5),
+                      Text(
                         'PickMe Operations & Content Management',
                         style: TextStyle(fontSize: 13, color: muted),
                       ),
@@ -63,15 +55,7 @@ class AdminDashboardScreen extends StatelessWidget {
                   backgroundColor: const Color(0xFF806600),
                   radius: 21,
                   child: IconButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const AdminProfile(),
-                        ),
-                      );
-
-                    },
+                    onPressed: () {},
                     icon: const Icon(
                       Icons.person_outline,
                       color: Colors.white,

@@ -86,12 +86,12 @@ class AdminShell extends StatelessWidget {
   }
 
   Widget _navItem(
-    BuildContext context,
-    int index,
-    IconData icon,
-    String title,
-    int selectedIndex,
-  ) {
+      BuildContext context,
+      int index,
+      IconData icon,
+      String title,
+      int selectedIndex,
+      ) {
     final selected = selectedIndex == index;
 
     return Expanded(

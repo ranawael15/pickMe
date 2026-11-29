@@ -281,13 +281,13 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
                 return null;
               },
               decoration:
-                  _decoration(
-                    'Highlight architectural details, views, dress code, or tips...',
-                  ).copyWith(
-                    counterText: '',
-                    alignLabelWithHint: true,
-                    contentPadding: const EdgeInsets.all(16),
-                  ),
+              _decoration(
+                'Highlight architectural details, views, dress code, or tips...',
+              ).copyWith(
+                counterText: '',
+                alignLabelWithHint: true,
+                contentPadding: const EdgeInsets.all(16),
+              ),
             ),
 
             const SizedBox(height: 22),
@@ -339,19 +339,19 @@ class _PlaceFormScreenState extends State<PlaceFormScreen> {
                     value: selectedBudget,
                     decoration: _decoration('Budget tier'),
                     items:
-                        const [
-                          'Budget (\$)',
-                          'Moderate (\$\$)',
-                          'Luxury / VIP (\$\$\$)',
-                        ].map((tier) {
-                          return DropdownMenuItem(
-                            value: tier,
-                            child: Text(
-                              tier,
-                              style: const TextStyle(fontSize: 13),
-                            ),
-                          );
-                        }).toList(),
+                    const [
+                      'Budget (\$)',
+                      'Moderate (\$\$)',
+                      'Luxury / VIP (\$\$\$)',
+                    ].map((tier) {
+                      return DropdownMenuItem(
+                        value: tier,
+                        child: Text(
+                          tier,
+                          style: const TextStyle(fontSize: 13),
+                        ),
+                      );
+                    }).toList(),
                     onChanged: (value) {
                       if (value != null) {
                         setState(() => selectedBudget = value);
