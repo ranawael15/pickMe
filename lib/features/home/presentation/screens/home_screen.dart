@@ -15,7 +15,7 @@ import '../../../feedback/presentation/screens/users_feedback_screen.dart';
 
 class HomeScreen extends StatelessWidget {
 
-  const HomeScreen({super.key, required this.userName});
+  const HomeScreen({super.key,});
 
   static const Color backgroundColor = Color(0xFFFFF8F4);
   static const Color yellowColor = Color(0xFFF8D967);
