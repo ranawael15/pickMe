@@ -7,7 +7,7 @@ class ProfileNavigator extends StatelessWidget {
   String title;
   String subtitle;
   void Function()? onPressed;
-  ProfileNavigator({super.key,required this.title,required this.icon,required this.subtitle,required this.onPressed});
+   ProfileNavigator({super.key,required this.title,required this.icon,required this.subtitle,required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -28,11 +28,11 @@ class ProfileNavigator extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title,style: TextStyle(fontSize: 20,fontWeight: .bold)),
-              Text(subtitle)
+            Text(title,style: TextStyle(fontSize: 20,fontWeight: .bold)),
+            Text(subtitle)
 
 
-            ],),
+          ],),
           IconButton(onPressed:onPressed, icon:Icon(Icons.arrow_forward_ios))
         ],
       ),

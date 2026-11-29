@@ -5,7 +5,7 @@ Future<void> showAuthDialog(BuildContext context, {required String message}) {
     context: context,
     builder: (context) {
       return AlertDialog(
-        content: Text(message),
+        content:  Text(message),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(context).pop(), // Closes the dialog
