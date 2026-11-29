@@ -16,11 +16,9 @@ class AuthButton extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       child: MaterialButton(
-        color:color,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30),
-        ),
-        onPressed:onPressed,
+        color: color,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+        onPressed: onPressed,
         child: Padding(
           padding: const EdgeInsets.all(15.0),
           child: Row(

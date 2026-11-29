@@ -1,10 +1,6 @@
-
 import 'package:flutter/material.dart';
 
-Future<void> showAuthDialog(
-    BuildContext context, {
-      required String message,
-    }) {
+Future<void> showAuthDialog(BuildContext context, {required String message}) {
   return showDialog<void>(
     context: context,
     builder: (context) {

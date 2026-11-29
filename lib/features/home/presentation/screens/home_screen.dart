@@ -15,9 +15,7 @@ import '../../../feedback/presentation/screens/users_feedback_screen.dart';
 
 class HomeScreen extends StatelessWidget {
 
-  const HomeScreen({
-    super.key,
-  });
+  const HomeScreen({super.key, required this.userName});
 
   static const Color backgroundColor = Color(0xFFFFF8F4);
   static const Color yellowColor = Color(0xFFF8D967);
@@ -57,9 +55,7 @@ class HomeScreen extends StatelessWidget {
 
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const BudgetScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => const BudgetScreen()),
     );
   }
 
@@ -161,7 +157,7 @@ class HomeScreen extends StatelessWidget {
         child: Stack(
           children: [
             SingleChildScrollView(
-              padding: const EdgeInsets.all(22),
+              padding: const EdgeInsets.fromLTRB(22, 22, 22, 100),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -279,8 +275,8 @@ class HomeScreen extends StatelessWidget {
             ),
 
             Positioned(
-              right: 0,
-              bottom: 120,
+              right: 20,
+              bottom: 20,
               child: FeedbackFloatingButton(
                 onPressed: () {
                   openUsersFeedback(context);
@@ -407,3 +403,61 @@ class DestinationCard extends StatelessWidget {
     );
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
