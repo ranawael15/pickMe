@@ -111,6 +111,8 @@ class PickMeApp extends StatelessWidget {
 
               '/forgot-password': (context) =>
               const ForgotPasswordScreen(),
+              '/admin_main': (context) =>
+              const AdminMainScreen(),
 
               '/admin_dashboard': (context) {
                 return AdminDashboardScreen(
