@@ -148,6 +148,9 @@ class _EditProfileState extends State<EditProfile> {
               Text("${authProvider!.user!.userMetadata?['full_name']!.toString().trim()}",style: TextStyle(
                   fontSize: 30
               ),),
+                  authProvider.user!.email!.contains("@admin")?
+                      Container()
+                      :
                   Container(
                     padding: EdgeInsets.all(5),
                     decoration: BoxDecoration(
