@@ -7,7 +7,7 @@ class TripService {
     try {
       final response = await supabase
           .from('trips')
-          .select();
+          .select('*, destinations(name, image_url)');
 
       return List<Map<String, dynamic>>.from(response);
     } catch (e) {
@@ -20,19 +20,16 @@ class TripService {
       await supabase
           .from('trips')
           .update({
-        'status': 'Completed',
-        'completed_at': DateTime.now().toUtc().toIso8601String(),
-      })
+            'status': 'Completed',
+            'completed_at': DateTime.now().toUtc().toIso8601String(),
+          })
           .eq('id', id);
-
     } catch (e) {
       rethrow;
     }
   }
 
-
-  Future<List<Map<String, dynamic>>> getTripDetails(
-      String tripId) async {
+  Future<List<Map<String, dynamic>>> getTripDetails(String tripId) async {
     try {
       final response = await supabase
           .from('trip_places')
@@ -41,8 +38,7 @@ class TripService {
 
       return List<Map<String, dynamic>>.from(response);
     } catch (e) {
-      throw Exception('Failed to fetch trips: $e');
+      throw Exception('Failed to fetch trip details: $e');
     }
   }
-
 }

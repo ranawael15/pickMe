@@ -144,7 +144,6 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Related Destination
                     const Text(
                       'Related Destination *',
                       style: TextStyle(
@@ -229,7 +228,6 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
 
                     const SizedBox(height: 28),
 
-                    // Category Name
                     const Text(
                       'Category Name *',
                       style: TextStyle(
@@ -254,7 +252,6 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
 
                     const SizedBox(height: 25),
 
-                    // Description
                     const Text(
                       'Description *',
                       style: TextStyle(
@@ -293,7 +290,6 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
               ),
             ),
 
-            // Bottom Buttons
             Container(
               padding: const EdgeInsets.fromLTRB(20, 15, 20, 22),
               decoration: const BoxDecoration(

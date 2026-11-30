@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../data/models/client_trip_model.dart';
+
 import '../widgets/client_profile_header.dart';
 import '../widgets/client_stats_card.dart';
 import '../widgets/recent_trip_card.dart';
-import '../widgets/danger_zone_card.dart';
-import '../widgets/client_delete_dialog.dart';
 
 class ClientDetailsScreen extends StatelessWidget {
   final String name;
@@ -15,34 +15,46 @@ class ClientDetailsScreen extends StatelessWidget {
   final String city;
   final int tripsCompleted;
   final String totalSpent;
+  final List<ClientTripModel> trips;
 
   final VoidCallback? onEdit;
-  final VoidCallback? onDelete;
 
   const ClientDetailsScreen({
     super.key,
-    this.name = 'Sarah Mansour',
-    this.email = 'sarah.mansour@example.com',
+    required this.name,
+    required this.email,
     this.imageUrl = '',
-    this.joinDate = 'March 2024',
-    this.city = 'Cairo, Egypt',
-    this.tripsCompleted = 14,
-    this.totalSpent = '42.8k',
+    this.joinDate = 'Not available',
+    this.city = 'Not available',
+    required this.tripsCompleted,
+    required this.totalSpent,
+    this.trips = const [],
     this.onEdit,
-    this.onDelete,
   });
 
-  void _showDeleteDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (dialogContext) {
-        return ClientDeleteDialog(
-          onConfirm: () {
-            onDelete?.call();
-          },
-        );
-      },
-    );
+  String _formatDate(DateTime? date) {
+    if (date == null) return 'Date not available';
+
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+
+    return '${months[date.month - 1]} ${date.day}, ${date.year}';
+  }
+
+  String _formatBudget(double budget) {
+    return '${budget.toStringAsFixed(0)} EGP';
   }
 
   @override
@@ -57,10 +69,7 @@ class ClientDetailsScreen extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 20.w,
-                vertical: 15.h,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 15.h),
               child: Row(
                 children: [
                   GestureDetector(
@@ -86,12 +95,7 @@ class ClientDetailsScreen extends StatelessWidget {
 
             Expanded(
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(
-                  20.w,
-                  5.h,
-                  20.w,
-                  25.h,
-                ),
+                padding: EdgeInsets.fromLTRB(20.w, 5.h, 20.w, 25.h),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -113,8 +117,7 @@ class ClientDetailsScreen extends StatelessWidget {
                     SizedBox(height: 26.h),
 
                     Row(
-                      mainAxisAlignment:
-                      MainAxisAlignment.spaceBetween,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           'Recent Journeys',
@@ -126,11 +129,9 @@ class ClientDetailsScreen extends StatelessWidget {
                         ),
 
                         TextButton(
-                          onPressed: () {
-                            // View all journeys later.
-                          },
+                          onPressed: null,
                           child: Text(
-                            'View All ($tripsCompleted)',
+                            'All (${trips.length})',
                             style: TextStyle(
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w600,
@@ -143,23 +144,32 @@ class ClientDetailsScreen extends StatelessWidget {
 
                     SizedBox(height: 8.h),
 
-                    const RecentTripCard(
-                      imageUrl: '',
-                      title: 'Cairo: Pharaohs & Flavors',
-                      status: 'Confirmed',
-                      price: '3,850 EGP',
-                      date: 'Nov 14 - Nov 16, 2025',
-                    ),
-
-                    SizedBox(height: 12.h),
-
-                    const RecentTripCard(
-                      imageUrl: '',
-                      title: 'Alexandria Seaside & Citadel',
-                      status: 'Completed',
-                      price: '2,400 EGP',
-                      date: 'Oct 2025',
-                    ),
+                    if (trips.isEmpty)
+                      Padding(
+                        padding: EdgeInsets.symmetric(vertical: 25.h),
+                        child: Center(
+                          child: Text(
+                            'No trips found for this client.',
+                            style: TextStyle(
+                              fontSize: 13.sp,
+                              color: Colors.grey[600],
+                            ),
+                          ),
+                        ),
+                      )
+                    else
+                      ...trips.map((trip) {
+                        return Padding(
+                          padding: EdgeInsets.only(bottom: 12.h),
+                          child: RecentTripCard(
+                            imageUrl: '',
+                            title: trip.destinationName,
+                            status: trip.status,
+                            price: _formatBudget(trip.budget),
+                            date: _formatDate(trip.tripDate ?? trip.createdAt),
+                          ),
+                        );
+                      }),
 
                     SizedBox(height: 22.h),
 
@@ -169,26 +179,20 @@ class ClientDetailsScreen extends StatelessWidget {
                       child: ElevatedButton(
                         onPressed: onEdit,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                          const Color(0xFFF5DD76),
+                          backgroundColor: const Color(0xFFF5DD76),
                           foregroundColor: primaryColor,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                            borderRadius:
-                            BorderRadius.circular(30.r),
+                            borderRadius: BorderRadius.circular(30.r),
                           ),
                         ),
                         child: Row(
-                          mainAxisAlignment:
-                          MainAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(
-                              Icons.info_outline,
-                              size: 20.sp,
-                            ),
+                            Icon(Icons.info_outline, size: 20.sp),
                             SizedBox(width: 7.w),
                             Text(
-                              'Client Information',
+                              'Edit Client Information',
                               style: TextStyle(
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.w600,
@@ -200,12 +204,6 @@ class ClientDetailsScreen extends StatelessWidget {
                     ),
 
                     SizedBox(height: 22.h),
-
-                    DangerZoneCard(
-                      onDelete: () {
-                        _showDeleteDialog(context);
-                      },
-                    ),
                   ],
                 ),
               ),

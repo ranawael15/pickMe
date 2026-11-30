@@ -7,7 +7,6 @@ class CategoriesRepository {
 
   CategoriesRepository({required this.supabase});
 
-  // Get all categories with their related destinations.
   Future<List<CategoryModel>> getCategories() async {
     final response = await supabase
         .from('categories')
@@ -19,7 +18,6 @@ class CategoriesRepository {
         .toList();
   }
 
-  // Get destinations from Supabase.
   Future<List<Map<String, dynamic>>> getDestinations() async {
     final response = await supabase
         .from('destinations')
@@ -31,7 +29,6 @@ class CategoriesRepository {
         .toList();
   }
 
-  // Add a new category and link it to selected destinations.
   Future<void> addCategory({
     required String name,
     required String description,
@@ -54,7 +51,6 @@ class CategoriesRepository {
     }
   }
 
-  // Update category information and its destination relations.
   Future<void> updateCategory({
     required String categoryId,
     required String name,
@@ -70,13 +66,11 @@ class CategoriesRepository {
         })
         .eq('id', categoryId);
 
-    // Remove old relations.
     await supabase
         .from('destination_categories')
         .delete()
         .eq('category_id', categoryId);
 
-    // Add new relations.
     if (destinationIds.isNotEmpty) {
       final relations = destinationIds.map((destinationId) {
         return {'category_id': categoryId, 'destination_id': destinationId};
@@ -86,8 +80,24 @@ class CategoriesRepository {
     }
   }
 
-  // Delete a category.
   Future<void> deleteCategory(String categoryId) async {
-    await supabase.from('categories').delete().eq('id', categoryId);
+    // Remove category relations first.
+    await supabase
+        .from('destination_categories')
+        .delete()
+        .eq('category_id', categoryId);
+
+    final response = await supabase
+        .from('categories')
+        .delete()
+        .eq('id', categoryId)
+        .select('id')
+        .maybeSingle();
+
+    if (response == null) {
+      throw Exception(
+        'Category was not deleted. Check your Supabase permissions.',
+      );
+    }
   }
 }

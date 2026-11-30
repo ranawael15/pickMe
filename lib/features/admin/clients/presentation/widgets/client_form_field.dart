@@ -48,10 +48,7 @@ class ClientFormField extends StatelessWidget {
             keyboardType: keyboardType,
             readOnly: readOnly,
             onTap: onTap,
-            style: TextStyle(
-              fontSize: 14.sp,
-              color: const Color(0xFF302B20),
-            ),
+            style: TextStyle(fontSize: 14.sp, color: const Color(0xFF302B20)),
             decoration: InputDecoration(
               prefixIcon: Icon(
                 icon,
@@ -66,9 +63,7 @@ class ClientFormField extends StatelessWidget {
               border: InputBorder.none,
               enabledBorder: InputBorder.none,
               focusedBorder: InputBorder.none,
-              contentPadding: EdgeInsets.symmetric(
-                vertical: 16.h,
-              ),
+              contentPadding: EdgeInsets.symmetric(vertical: 16.h),
             ),
           ),
         ),

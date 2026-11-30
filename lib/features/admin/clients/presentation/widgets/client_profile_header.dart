@@ -23,10 +23,7 @@ class ClientProfileHeader extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        horizontal: 16.w,
-        vertical: 18.h,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 18.h),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(28.r),
@@ -37,10 +34,7 @@ class ClientProfileHeader extends StatelessWidget {
             padding: EdgeInsets.all(3.w),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(
-                color: const Color(0xFFF1DC75),
-                width: 2.5.w,
-              ),
+              border: Border.all(color: const Color(0xFFF1DC75), width: 2.5.w),
             ),
             child: CircleAvatar(
               radius: 50.r,
@@ -49,11 +43,7 @@ class ClientProfileHeader extends StatelessWidget {
                   ? NetworkImage(imageUrl)
                   : null,
               child: imageUrl.isEmpty
-                  ? Icon(
-                Icons.person,
-                size: 45.sp,
-                color: Colors.grey,
-              )
+                  ? Icon(Icons.person, size: 45.sp, color: Colors.grey)
                   : null,
             ),
           ),

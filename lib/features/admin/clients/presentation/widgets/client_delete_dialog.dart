@@ -4,18 +4,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ClientDeleteDialog extends StatelessWidget {
   final VoidCallback onConfirm;
 
-  const ClientDeleteDialog({
-    super.key,
-    required this.onConfirm,
-  });
+  const ClientDeleteDialog({super.key, required this.onConfirm});
 
   @override
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(25.r),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25.r)),
       child: Padding(
         padding: EdgeInsets.all(22.w),
         child: Column(

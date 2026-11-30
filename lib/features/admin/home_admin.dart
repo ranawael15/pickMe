@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 import '../auth/services/auth_service.dart';
 
 class HomeAdmin extends StatefulWidget {
-  const HomeAdmin({super.key,});
+  const HomeAdmin({super.key});
 
   @override
   State<HomeAdmin> createState() => _HomeAdminState();
@@ -31,13 +31,15 @@ class _HomeAdminState extends State<HomeAdmin> {
 
   @override
   Widget build(BuildContext context) {
-    final authProvider=Provider.of<AuthProvider>(context);
+    final authProvider = Provider.of<AuthProvider>(context);
 
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
-            Text("admin  ${authProvider.user!.userMetadata?['full_name']?.toString().trim()}"),
+            Text(
+              "admin  ${authProvider.user!.userMetadata?['full_name']?.toString().trim()}",
+            ),
             ElevatedButton(
               onPressed: () {
                 handleLogout();
@@ -49,9 +51,7 @@ class _HomeAdminState extends State<HomeAdmin> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const AdminProfile(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const AdminProfile()),
                 );
               },
               child: Text("admin"),

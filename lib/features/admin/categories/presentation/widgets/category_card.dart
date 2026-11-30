@@ -39,7 +39,6 @@ class CategoryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Category Name
           Text(
             category.name,
             style: const TextStyle(
@@ -49,7 +48,6 @@ class CategoryCard extends StatelessWidget {
             ),
           ),
 
-          // Category Description
           if (hasDescription) ...[
             const SizedBox(height: 6),
             Text(
@@ -66,10 +64,8 @@ class CategoryCard extends StatelessWidget {
 
           const SizedBox(height: 14),
 
-          // Action Buttons
           Row(
             children: [
-              // Edit Button
               ElevatedButton.icon(
                 onPressed: onEdit,
                 icon: const Icon(Icons.edit_outlined, size: 15),
@@ -90,7 +86,6 @@ class CategoryCard extends StatelessWidget {
 
               const SizedBox(width: 9),
 
-              // Delete Circular Button
               SizedBox(
                 width: 36,
                 height: 36,

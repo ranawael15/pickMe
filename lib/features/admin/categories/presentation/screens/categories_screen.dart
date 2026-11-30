@@ -37,7 +37,6 @@ class _CategoriesView extends StatelessWidget {
 
             return Column(
               children: [
-                // Header
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 25, 20, 18),
                   child: Row(
@@ -98,7 +97,6 @@ class _CategoriesView extends StatelessWidget {
                   ),
                 ),
 
-                // Search
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: CategorySearchBar(
@@ -108,7 +106,6 @@ class _CategoriesView extends StatelessWidget {
 
                 const SizedBox(height: 20),
 
-                // Destination Filter
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: DestinationFilter(
@@ -124,7 +121,6 @@ class _CategoriesView extends StatelessWidget {
 
                 const SizedBox(height: 20),
 
-                // Categories List
                 Expanded(child: _buildContent(context, state, categories)),
               ],
             );

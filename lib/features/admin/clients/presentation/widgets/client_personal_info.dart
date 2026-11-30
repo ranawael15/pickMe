@@ -62,11 +62,12 @@ class ClientPersonalInfo extends StatelessWidget {
           SizedBox(height: 17.h),
 
           ClientFormField(
-            label: 'Email Address *',
+            label: 'Email Address',
             hintText: 'sarah.mansour@example.com',
             icon: Icons.mail_outline,
             controller: emailController,
             keyboardType: TextInputType.emailAddress,
+            readOnly: true,
           ),
 
           SizedBox(height: 17.h),
@@ -102,10 +103,7 @@ class ClientPersonalInfo extends StatelessWidget {
               controller: cityController,
               readOnly: true,
               onTap: onCityTap,
-              style: TextStyle(
-                fontSize: 14.sp,
-                color: const Color(0xFF302B20),
-              ),
+              style: TextStyle(fontSize: 14.sp, color: const Color(0xFF302B20)),
               decoration: InputDecoration(
                 prefixIcon: Icon(
                   Icons.location_on_outlined,
@@ -123,9 +121,7 @@ class ClientPersonalInfo extends StatelessWidget {
                   color: const Color(0xFF82796E),
                 ),
                 border: InputBorder.none,
-                contentPadding: EdgeInsets.symmetric(
-                  vertical: 16.h,
-                ),
+                contentPadding: EdgeInsets.symmetric(vertical: 16.h),
               ),
             ),
           ),

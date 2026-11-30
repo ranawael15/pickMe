@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -12,12 +11,10 @@ import '../feedback_floating_button.dart';
 import 'budget_screen.dart';
 
 import '../../../feedback/presentation/screens/users_feedback_screen.dart';
+import 'package:pick_me/features/feedback/presentation/screens/feedback_screen.dart';
 
 class HomeScreen extends StatelessWidget {
-
-  const HomeScreen({
-    super.key,
-  });
+  const HomeScreen({super.key});
 
   static const Color backgroundColor = Color(0xFFFFF8F4);
   static const Color yellowColor = Color(0xFFF8D967);
@@ -46,14 +43,11 @@ class HomeScreen extends StatelessWidget {
   ];
 
   void selectDestination(
-      BuildContext context,
-      String destination,
-      String destinationId,
-      ) {
-    context.read<TripRequestCubit>().setDestination(
-      destination,
-      destinationId,
-    );
+    BuildContext context,
+    String destination,
+    String destinationId,
+  ) {
+    context.read<TripRequestCubit>().setDestination(destination, destinationId);
 
     Navigator.push(
       context,
@@ -69,10 +63,7 @@ class HomeScreen extends StatelessWidget {
           backgroundColor: backgroundColor,
           title: const Text(
             'Logout',
-            style: TextStyle(
-              color: darkBrown,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(color: darkBrown, fontWeight: FontWeight.bold),
           ),
           content: const Text(
             'Are you sure you want to logout?',
@@ -114,10 +105,8 @@ class HomeScreen extends StatelessWidget {
 
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(
-          builder: (context) => LoginScreen(),
-        ),
-            (route) => false,
+        MaterialPageRoute(builder: (context) => LoginScreen()),
+        (route) => false,
       );
     } catch (e) {
       if (!context.mounted) return;
@@ -131,19 +120,71 @@ class HomeScreen extends StatelessWidget {
     }
   }
 
+  Future<void> openFeedbackForCompletedTrip(BuildContext context) async {
+    try {
+      final user = Supabase.instance.client.auth.currentUser;
+
+      if (user == null) return;
+
+      final trip = await Supabase.instance.client
+          .from('trips')
+          .select('''
+          id,
+          trip_date,
+          confirmed_at,
+          completed_at,
+          destinations(name, image_url)
+        ''')
+          .eq('user_id', user.id)
+          .eq('status', 'Completed')
+          .order('completed_at', ascending: false)
+          .limit(1)
+          .maybeSingle();
+
+      if (!context.mounted) return;
+
+      if (trip == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('You can leave feedback after completing a trip.'),
+          ),
+        );
+        return;
+      }
+
+      final destination = trip['destinations'] as Map<String, dynamic>?;
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => FeedbackScreen(
+            tripId: trip['id'].toString(),
+            destinationName:
+                destination?['name']?.toString() ?? 'Unknown destination',
+            imageUrl: destination?['image_url']?.toString() ?? '',
+            tripDate:
+                trip['trip_date']?.toString() ??
+                trip['completed_at']?.toString() ??
+                '',
+          ),
+        ),
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Something went wrong: $e')));
+    }
+  }
+
   void openUsersFeedback(BuildContext context) {
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => UsersFeedbackScreen(
           onLeaveFeedback: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'You can leave feedback after completing a trip.',
-                ),
-              ),
-            );
+            openFeedbackForCompletedTrip(context);
           },
         ),
       ),
@@ -167,10 +208,7 @@ class HomeScreen extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          'Morning, ${authProvider.user
-                              ?.userMetadata?['full_name']
-                              ?.toString()
-                              .trim()}! 👋',
+                          'Morning, ${authProvider.user?.userMetadata?['full_name']?.toString().trim()}! 👋',
                           style: const TextStyle(
                             color: darkBrown,
                             fontSize: 21,
@@ -182,29 +220,14 @@ class HomeScreen extends StatelessWidget {
                       CircleAvatar(
                         backgroundColor: yellowColor,
                         child: IconButton(
-                          icon: const Icon(
-                            Icons.person,
-                            color: darkBrown,
-                          ),
+                          icon: const Icon(Icons.person, color: darkBrown),
                           onPressed: () {
-                            Navigator.pushNamed(
-                              context,
-                              '/profile',
-                            );
+                            Navigator.pushNamed(context, '/profile');
                           },
                         ),
                       ),
 
                       const SizedBox(width: 8),
-
-                      IconButton(
-                        onPressed: () => logout(context),
-                        tooltip: 'Logout',
-                        icon: const Icon(
-                          Icons.logout,
-                          color: darkBrown,
-                        ),
-                      ),
                     ],
                   ),
 
@@ -235,10 +258,7 @@ class HomeScreen extends StatelessWidget {
 
                   const Text(
                     'Where would you like to go?',
-                    style: TextStyle(
-                      color: secondaryBrown,
-                      fontSize: 15,
-                    ),
+                    style: TextStyle(color: secondaryBrown, fontSize: 15),
                   ),
 
                   const SizedBox(height: 22),
@@ -377,10 +397,7 @@ class DestinationCard extends StatelessWidget {
 
                     Text(
                       subtitle,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 13,
-                      ),
+                      style: const TextStyle(color: Colors.white, fontSize: 13),
                     ),
                   ],
                 ),
@@ -406,61 +423,3 @@ class DestinationCard extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

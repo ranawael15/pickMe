@@ -11,7 +11,6 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     loadData();
   }
 
-  // Load categories and destinations from Supabase.
   Future<void> loadData() async {
     emit(state.copyWith(isLoading: true, clearError: true));
 
@@ -34,12 +33,10 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     }
   }
 
-  // Search categories.
   void searchCategories(String query) {
     emit(state.copyWith(searchQuery: query));
   }
 
-  // Filter categories by destination.
   void filterByDestination(String? destinationId) {
     emit(
       state.copyWith(
@@ -49,7 +46,6 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     );
   }
 
-  // Add category.
   Future<void> addCategory({
     required String name,
     required String description,
@@ -64,7 +60,6 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     });
   }
 
-  // Update category.
   Future<void> updateCategory({
     required String categoryId,
     required String name,
@@ -81,22 +76,30 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     });
   }
 
-  // Delete category.
   Future<void> deleteCategory(String categoryId) async {
     await _performMutation(() {
       return repository.deleteCategory(categoryId);
     });
   }
 
-  // Execute mutation and reload data.
   Future<void> _performMutation(Future<void> Function() action) async {
     emit(state.copyWith(isLoading: true, clearError: true));
 
     try {
       await action();
-      await loadData();
+
+      final updatedCategories = await repository.getCategories();
+
+      emit(
+        state.copyWith(
+          categories: updatedCategories,
+          isLoading: false,
+          clearError: true,
+        ),
+      );
     } catch (e) {
       emit(state.copyWith(isLoading: false, errorMessage: e.toString()));
+
       rethrow;
     }
   }

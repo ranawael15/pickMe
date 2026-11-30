@@ -1,4 +1,3 @@
-
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/client_model.dart';
@@ -9,7 +8,6 @@ class ClientsRepo {
 
   ClientsRepo(this.supabase);
 
-  // Get all clients.
   Future<List<ClientModel>> getClients() async {
     final response = await supabase
         .from('profiles')
@@ -22,7 +20,6 @@ class ClientsRepo {
         .toList();
   }
 
-  // Get one client's trips.
   Future<List<ClientTripModel>> getClientTrips(String clientId) async {
     final response = await supabase
         .from('trips')
@@ -51,34 +48,14 @@ class ClientsRepo {
     }).toList();
   }
 
-  // Update client information.
   Future<void> updateClient({
     required String clientId,
     required String fullName,
-    required String email,
     required String phone,
   }) async {
     await supabase
         .from('profiles')
-        .update({
-      'full_name': fullName,
-      'email': email,
-      'phone': phone,
-    })
+        .update({'full_name': fullName, 'phone': phone})
         .eq('id', clientId);
-  }
-
-  // Delete client account using Supabase Edge Function.
-  Future<void> deleteClient(String clientId) async {
-    final response = await supabase.functions.invoke(
-      'delete-client',
-      body: {
-        'clientId': clientId,
-      },
-    );
-
-    if (response.status < 200 || response.status >= 300) {
-      throw Exception('Failed to delete client account.');
-    }
   }
 }

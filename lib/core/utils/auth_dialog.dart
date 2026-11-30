@@ -8,10 +8,13 @@ Future<void> showAuthDialog(BuildContext context, {required String message}) {
         content: Text(message),
         actions: <Widget>[
           TextButton(
-            onPressed: (){
+            onPressed: () {
               Navigator.of(context).pop();
             },
-            child: const Text('Ok',style: TextStyle(fontSize: 15,color: Color(0xffF6D96B)),),
+            child: const Text(
+              'Ok',
+              style: TextStyle(fontSize: 15, color: Color(0xffF6D96B)),
+            ),
           ),
         ],
       );

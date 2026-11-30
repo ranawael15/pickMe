@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,6 +16,10 @@ import 'package:pick_me/features/admin/destinations/presentation/screens/destina
 
 import 'package:pick_me/features/admin/categories/data/repos/categories_repo.dart';
 import 'package:pick_me/features/admin/categories/logic/cubit/categories_cubit.dart';
+
+// Clients
+import 'package:pick_me/features/admin/clients/logic/clients_cubit.dart';
+import 'package:pick_me/features/admin/clients/data/repos/clients_repo.dart';
 
 // Auth
 import 'package:pick_me/features/auth/logic/provider/auth_provider.dart';
@@ -41,7 +44,6 @@ import 'package:pick_me/features/trip_planning/data/repos/place_repo.dart';
 import 'package:pick_me/features/trip_planning/logic/cubit/trip_planning_cubit.dart';
 import 'package:pick_me/features/trip_planning/logic/planner_service.dart';
 
-
 class PickMeApp extends StatelessWidget {
   const PickMeApp({super.key});
 
@@ -51,19 +53,13 @@ class PickMeApp extends StatelessWidget {
       designSize: const Size(393, 852),
       minTextAdapt: true,
       splitScreenMode: true,
-
       child: MultiProvider(
         providers: [
-          ChangeNotifierProvider(
-            create: (context) => AuthProvider(),
-          ),
+          ChangeNotifierProvider(create: (context) => AuthProvider()),
         ],
-
         child: MultiBlocProvider(
           providers: [
-            BlocProvider(
-              create: (context) => TripRequestCubit(),
-            ),
+            BlocProvider(create: (context) => TripRequestCubit()),
 
             BlocProvider(
               create: (context) => CategoriesCubit(
@@ -82,37 +78,28 @@ class PickMeApp extends StatelessWidget {
               ),
             ),
 
+            BlocProvider(create: (context) => DestinationsCubit()),
+
             BlocProvider(
-              create: (context) => DestinationsCubit(),
+              create: (context) => ClientsCubit(
+                clientsRepo: ClientsRepo(Supabase.instance.client),
+              )..getClients(),
             ),
           ],
-
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
-
             home: SplashScreen(),
-
             routes: {
               '/login': (context) => LoginScreen(),
-
               '/register': (context) => RegisterScreen(),
-
               '/home': (context) => const HomeScreen(),
-
               '/admin': (context) => HomeAdmin(),
-
               '/profile': (context) => const ProfileScreen(),
-
               '/admin_profile': (context) => const AdminProfile(),
-
               '/edit_profile': (context) => EditProfile(),
-
               '/trip_history': (context) => TripHistory(),
-
-              '/forgot-password': (context) =>
-              const ForgotPasswordScreen(),
-              '/admin_main': (context) =>
-              const AdminMainScreen(),
+              '/forgot-password': (context) => const ForgotPasswordScreen(),
+              '/admin_main': (context) => const AdminMainScreen(),
 
               '/admin_dashboard': (context) {
                 return AdminDashboardScreen(

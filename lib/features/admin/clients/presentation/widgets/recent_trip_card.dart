@@ -19,10 +19,32 @@ class RecentTripCard extends StatelessWidget {
     this.onTap,
   });
 
+  Color _getStatusColor() {
+    switch (status.trim().toLowerCase()) {
+      case 'completed':
+        return const Color(0xFFE0F0E3);
+      case 'cancelled':
+        return const Color(0xFFF8E1DF);
+      case 'confirmed':
+        return const Color(0xFFF5DD76);
+      default:
+        return const Color(0xFFEDE4D2);
+    }
+  }
+
+  Color _getStatusTextColor() {
+    switch (status.trim().toLowerCase()) {
+      case 'completed':
+        return const Color(0xFF34734A);
+      case 'cancelled':
+        return const Color(0xFFB4443E);
+      default:
+        return const Color(0xFF655A29);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final bool isConfirmed = status.toLowerCase() == 'confirmed';
-
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -45,12 +67,12 @@ class RecentTripCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(8.r),
               child: imageUrl.isNotEmpty
                   ? Image.network(
-                imageUrl,
-                width: 65.w,
-                height: 65.w,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => _placeholder(),
-              )
+                      imageUrl,
+                      width: 65.w,
+                      height: 65.w,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => _placeholder(),
+                    )
                   : _placeholder(),
             ),
 
@@ -68,16 +90,14 @@ class RecentTripCard extends StatelessWidget {
                           vertical: 4.h,
                         ),
                         decoration: BoxDecoration(
-                          color: isConfirmed
-                              ? const Color(0xFFF5DD76)
-                              : const Color(0xFFEDE4D2),
+                          color: _getStatusColor(),
                           borderRadius: BorderRadius.circular(20.r),
                         ),
                         child: Text(
                           status,
                           style: TextStyle(
                             fontSize: 10.sp,
-                            color: const Color(0xFF655A29),
+                            color: _getStatusTextColor(),
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -145,11 +165,7 @@ class RecentTripCard extends StatelessWidget {
       width: 65.w,
       height: 65.w,
       color: const Color(0xFFF3EBDD),
-      child: Icon(
-        Icons.image_outlined,
-        color: Colors.grey,
-        size: 25.sp,
-      ),
+      child: Icon(Icons.image_outlined, color: Colors.grey, size: 25.sp),
     );
   }
 }

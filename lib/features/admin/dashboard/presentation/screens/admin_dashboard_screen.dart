@@ -1,17 +1,15 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pick_me/features/admin/profile/admin_profile.dart';
 
-import '../../../destinations/logic/cubit/destinations_cubit.dart';
+import 'package:pick_me/features/admin/destinations/logic/cubit/destinations_cubit.dart';
+import 'package:pick_me/features/admin/categories/logic/cubit/categories_cubit.dart';
+import 'package:pick_me/features/admin/clients/logic/clients_cubit.dart';
 
 class AdminDashboardScreen extends StatelessWidget {
   final ValueChanged<int> onNavigate;
 
-  const AdminDashboardScreen({
-    super.key,
-    required this.onNavigate,
-  });
+  const AdminDashboardScreen({super.key, required this.onNavigate});
 
   static const Color background = Color(0xFFFFF8F4);
   static const Color primary = Color(0xFFF8DB69);
@@ -21,8 +19,11 @@ class AdminDashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final destinations =
-        context.watch<DestinationsCubit>().state.destinations;
+    final destinations = context.watch<DestinationsCubit>().state.destinations;
+
+    final categories = context.watch<CategoriesCubit>().state.categories;
+
+    final clients = context.watch<ClientsCubit>().state.clients;
 
     return Scaffold(
       backgroundColor: background,
@@ -63,7 +64,6 @@ class AdminDashboardScreen extends StatelessWidget {
                           builder: (context) => const AdminProfile(),
                         ),
                       );
-
                     },
                     icon: const Icon(
                       Icons.person_outline,
@@ -93,7 +93,7 @@ class AdminDashboardScreen extends StatelessWidget {
               title: 'Manage Destinations',
               count: '${destinations.length} Active',
               subtitle:
-              'View, add, edit, or remove travel destinations (Cairo, Alexandria, Sharm El Sheikh)',
+                  'View, add, edit, or remove travel destinations (Cairo, Alexandria, Sharm El Sheikh)',
               icon: Icons.location_on_outlined,
               iconColor: primary,
               onTap: () => onNavigate(1),
@@ -103,9 +103,9 @@ class AdminDashboardScreen extends StatelessWidget {
 
             _managementCard(
               title: 'Manage Categories',
-              count: '12 Categories',
+              count: '${categories.length} Categories',
               subtitle:
-              'Organize destination experiences, historical tours, beach & nightlife',
+                  'Organize destination experiences, historical tours, beach & nightlife',
               icon: Icons.category_outlined,
               iconColor: const Color(0xFFEDE0C8),
               onTap: () => onNavigate(3),
@@ -115,9 +115,9 @@ class AdminDashboardScreen extends StatelessWidget {
 
             _managementCard(
               title: 'Manage Clients',
-              count: '1,420 Clients',
+              count: '${clients.length} Clients',
               subtitle:
-              'View registered travelers, profile details, and account status',
+                  'View registered travelers, profile details, and account status',
               icon: Icons.groups_outlined,
               iconColor: const Color(0xFFE9DA9D),
               onTap: () => onNavigate(4),
@@ -152,7 +152,7 @@ class AdminDashboardScreen extends StatelessWidget {
                     '+ New Destination',
                     Icons.add_location_alt_outlined,
                     primary,
-                        () => onNavigate(2),
+                    () => onNavigate(2),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -161,12 +161,11 @@ class AdminDashboardScreen extends StatelessWidget {
                     '+ New Category',
                     Icons.bookmark_add_outlined,
                     const Color(0xFFEDE0C8),
-                        () => onNavigate(5),
+                    () => onNavigate(5),
                   ),
                 ),
               ],
             ),
-
           ],
         ),
       ),
@@ -205,10 +204,7 @@ class AdminDashboardScreen extends StatelessWidget {
                 CircleAvatar(
                   radius: 24,
                   backgroundColor: iconColor,
-                  child: Icon(
-                    icon,
-                    color: const Color(0xFF806600),
-                  ),
+                  child: Icon(icon, color: const Color(0xFF806600)),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -244,22 +240,14 @@ class AdminDashboardScreen extends StatelessWidget {
                 const CircleAvatar(
                   radius: 18,
                   backgroundColor: peach,
-                  child: Icon(
-                    Icons.arrow_forward,
-                    color: dark,
-                    size: 19,
-                  ),
+                  child: Icon(Icons.arrow_forward, color: dark, size: 19),
                 ),
               ],
             ),
             const SizedBox(height: 12),
             Text(
               subtitle,
-              style: const TextStyle(
-                fontSize: 12,
-                color: muted,
-                height: 1.5,
-              ),
+              style: const TextStyle(fontSize: 12, color: muted, height: 1.5),
             ),
           ],
         ),
@@ -268,26 +256,21 @@ class AdminDashboardScreen extends StatelessWidget {
   }
 
   Widget _shortcut(
-      String title,
-      IconData icon,
-      Color color,
-      VoidCallback onTap,
-      ) {
+    String title,
+    IconData icon,
+    Color color,
+    VoidCallback onTap,
+  ) {
     return ElevatedButton.icon(
       onPressed: onTap,
       icon: Icon(icon, size: 17),
-      label: Text(
-        title,
-        style: const TextStyle(fontSize: 11),
-      ),
+      label: Text(title, style: const TextStyle(fontSize: 11)),
       style: ElevatedButton.styleFrom(
         elevation: 0,
         backgroundColor: color,
         foregroundColor: const Color(0xFF806600),
         padding: const EdgeInsets.symmetric(vertical: 17),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       ),
     );
   }
