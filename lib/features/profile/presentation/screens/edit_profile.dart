@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pick_me/core/theme/app_colors.dart';
 import 'package:pick_me/core/utils/auth_dialog.dart';
 import 'package:pick_me/core/widgets/auth_button.dart';
+import 'package:pick_me/features/admin/profile/admin_profile.dart';
 import 'package:pick_me/features/auth/logic/provider/auth_provider.dart';
 import 'package:pick_me/features/auth/services/auth_service.dart';
 import 'package:pick_me/features/profile/presentation/screens/profile_screen.dart';
@@ -329,6 +330,14 @@ class _EditProfileState extends State<EditProfile> {
 
                   AuthButton(
                     onPressed: (){
+                      authProvider.user!.email!.contains("@admin")?
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const AdminProfile(),
+                        ),
+                      )
+                          :
                       Navigator.push(
                         context,
                         MaterialPageRoute(
