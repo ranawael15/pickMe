@@ -135,19 +135,6 @@ class AuthService {
 
     return updatedUser;
   }
-  // Future<void> saveRememberMe(bool value) async {
-  //   final prefs = await SharedPreferences.getInstance();
-  //
-  //   await prefs.setBool('remember_me', value);
-  //
-  //   if (value) {
-  //     final expiry = DateTime.now().add(const Duration(days: 7));
-  //
-  //     await prefs.setString('session_expiry', expiry.toIso8601String());
-  //   } else {
-  //     await prefs.remove('session_expiry');
-  //   }
-  // }
 
 
   Future<void> saveRememberMe(bool value) async {

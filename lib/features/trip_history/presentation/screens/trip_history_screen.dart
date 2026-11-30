@@ -22,15 +22,12 @@ class _TripHistoryState extends State<TripHistory> {
     try {
       final tripId = trip['id'].toString();
 
-      // 1. Update trip status in Supabase first
       await tripService.updateTrip(id: tripId);
 
       if (!mounted) return;
 
-      // 2. Refresh Trip History
       setState(() {});
 
-      // 3. Get destination information
       final destination = trip['destinations'] as Map<String, dynamic>?;
 
       final destinationName =
@@ -43,7 +40,6 @@ class _TripHistoryState extends State<TripHistory> {
           trip['confirmed_at']?.toString() ??
           '';
 
-      // 4. Open Feedback Screen after successful update
       await Navigator.push(
         context,
         MaterialPageRoute(
@@ -56,7 +52,6 @@ class _TripHistoryState extends State<TripHistory> {
         ),
       );
 
-      // 5. Refresh again when returning from Feedback Screen
       if (mounted) {
         setState(() {});
       }
@@ -221,7 +216,6 @@ class _TripHistoryState extends State<TripHistory> {
                     child: TabBarView(
                       physics: NeverScrollableScrollPhysics(),
                       children: <Widget>[
-                        // CONFIRMED TRIPS
                         confirmedTrips.isEmpty
                             ? const Center(child: Text('No trips found'))
                             : ListView.separated(
@@ -394,7 +388,6 @@ class _TripHistoryState extends State<TripHistory> {
                                 itemCount: confirmedTrips.length,
                               ),
 
-                        // CANCELLED TRIPS
                         cancelledTrips.isEmpty
                             ? const Center(child: Text('No trips found'))
                             : ListView.separated(
@@ -535,7 +528,6 @@ class _TripHistoryState extends State<TripHistory> {
                                 itemCount: cancelledTrips.length,
                               ),
 
-                        // COMPLETED TRIPS
                         completedTrips.isEmpty
                             ? const Center(child: Text('No trips found'))
                             : ListView.separated(
