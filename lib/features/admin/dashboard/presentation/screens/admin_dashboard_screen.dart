@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pick_me/features/admin/profile/admin_profile.dart';
 
 import '../../../destinations/logic/cubit/destinations_cubit.dart';
 
@@ -55,7 +56,15 @@ class AdminDashboardScreen extends StatelessWidget {
                   backgroundColor: const Color(0xFF806600),
                   radius: 21,
                   child: IconButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const AdminProfile(),
+                        ),
+                      );
+
+                    },
                     icon: const Icon(
                       Icons.person_outline,
                       color: Colors.white,
