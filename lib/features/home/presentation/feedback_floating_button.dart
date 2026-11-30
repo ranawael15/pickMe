@@ -20,11 +20,7 @@ class FeedbackFloatingButton extends StatelessWidget {
         child: const SizedBox(
           width: 58,
           height: 58,
-          child: const Icon(
-          Icons.thumbs_up_down,
-          color: darkBrown,
-          size: 27,
-        ),
+          child: const Icon(Icons.thumbs_up_down, color: darkBrown, size: 27),
         ),
       ),
     );

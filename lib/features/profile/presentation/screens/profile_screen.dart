@@ -73,7 +73,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text("@${authProvider.user!.userMetadata?['full_name']!.toString().trim()}.traveler",style: TextStyle(
-                      color: Colors.brown
+                    color: Colors.brown
                   ),),
                   SizedBox(
                     width: 8,
@@ -125,9 +125,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     children: [
                       const Icon(Icons.exit_to_app,color:Color(0xff93000A)),
                       Text(
-                        "Log out",
+                       "Log out",
                         style: TextStyle(
-                            color: Color(0xff93000A)
+                          color: Color(0xff93000A)
                         ),
                       ),
                     ],

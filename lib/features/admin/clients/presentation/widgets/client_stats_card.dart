@@ -62,10 +62,7 @@ class ClientStatsCard extends StatelessWidget {
           SizedBox(height: 3.h),
           Text(
             label,
-            style: TextStyle(
-              fontSize: 11.sp,
-              color: const Color(0xFF77736B),
-            ),
+            style: TextStyle(fontSize: 11.sp, color: const Color(0xFF77736B)),
           ),
         ],
       ),

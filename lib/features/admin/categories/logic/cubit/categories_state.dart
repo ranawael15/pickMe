@@ -19,7 +19,6 @@ class CategoriesState {
     this.errorMessage,
   });
 
-  // Filter categories by search query and selected destination.
   List<CategoryModel> get filteredCategories {
     return categories.where((category) {
       final matchesSearch =
@@ -37,7 +36,6 @@ class CategoriesState {
     }).toList();
   }
 
-  // Get categories count for a destination.
   int getCategoryCount(String? destinationId) {
     if (destinationId == null) {
       return categories.length;

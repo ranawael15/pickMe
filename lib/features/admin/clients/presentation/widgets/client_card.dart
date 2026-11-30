@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -48,14 +47,11 @@ class ClientCard extends StatelessWidget {
                   CircleAvatar(
                     radius: 25.r,
                     backgroundColor: const Color(0xFFF3EBDD),
-                    backgroundImage:
-                    imageUrl.isNotEmpty ? NetworkImage(imageUrl) : null,
+                    backgroundImage: imageUrl.isNotEmpty
+                        ? NetworkImage(imageUrl)
+                        : null,
                     child: imageUrl.isEmpty
-                        ? Icon(
-                      Icons.person,
-                      color: Colors.grey,
-                      size: 27.sp,
-                    )
+                        ? Icon(Icons.person, color: Colors.grey, size: 27.sp)
                         : null,
                   ),
                   Positioned(
@@ -67,10 +63,7 @@ class ClientCard extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: const Color(0xFF777500),
                         shape: BoxShape.circle,
-                        border: Border.all(
-                          color: Colors.white,
-                          width: 1.5.w,
-                        ),
+                        border: Border.all(color: Colors.white, width: 1.5.w),
                       ),
                     ),
                   ),
@@ -124,11 +117,8 @@ class ClientCard extends StatelessWidget {
                 SizedBox(width: 5.w),
                 Expanded(
                   child: Text(
-                    '$bookedTrips Booked Trips',
-                    style: TextStyle(
-                      fontSize: 11.sp,
-                      color: darkColor,
-                    ),
+                    '$bookedTrips Completed Trips',
+                    style: TextStyle(fontSize: 11.sp, color: darkColor),
                   ),
                 ),
                 Container(
@@ -147,7 +137,7 @@ class ClientCard extends StatelessWidget {
                 ),
                 SizedBox(width: 4.w),
                 Text(
-                  '$totalSpent EGP',
+                  totalSpent,
                   style: TextStyle(
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w600,

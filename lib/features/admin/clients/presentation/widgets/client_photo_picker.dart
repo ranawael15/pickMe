@@ -70,17 +70,14 @@ class _ClientPhotoPickerState extends State<ClientPhotoPicker> {
                 backgroundImage: selectedImage != null
                     ? FileImage(selectedImage!)
                     : (widget.currentImageUrl != null &&
-                    widget.currentImageUrl!.isNotEmpty
-                    ? NetworkImage(widget.currentImageUrl!)
-                    : null),
-                child: selectedImage == null &&
-                    (widget.currentImageUrl == null ||
-                        widget.currentImageUrl!.isEmpty)
-                    ? Icon(
-                  Icons.person,
-                  size: 40.sp,
-                  color: Colors.grey,
-                )
+                              widget.currentImageUrl!.isNotEmpty
+                          ? NetworkImage(widget.currentImageUrl!)
+                          : null),
+                child:
+                    selectedImage == null &&
+                        (widget.currentImageUrl == null ||
+                            widget.currentImageUrl!.isEmpty)
+                    ? Icon(Icons.person, size: 40.sp, color: Colors.grey)
                     : null,
               ),
 
@@ -111,10 +108,7 @@ class _ClientPhotoPickerState extends State<ClientPhotoPicker> {
 
           Text(
             'Tap to change photo',
-            style: TextStyle(
-              fontSize: 11.sp,
-              color: const Color(0xFF817D75),
-            ),
+            style: TextStyle(fontSize: 11.sp, color: const Color(0xFF817D75)),
           ),
         ],
       ),
