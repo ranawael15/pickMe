@@ -12,7 +12,11 @@ class AuthService {
     final response = await supabase.auth.signUp(
       email: email.trim(),
       password: password,
-      data: {'full_name': name.trim()},
+      data: {
+        'full_name': name.trim(),
+        'role':email.contains("@admin")?"admin":"client"
+      },
+
     );
 
     if (response.user == null) {
