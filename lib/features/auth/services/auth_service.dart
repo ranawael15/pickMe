@@ -14,8 +14,7 @@ class AuthService {
       password: password,
       data: {
         'full_name': name.trim(),
-        // 'role':email.contains("@admin")?"admin":"client"
-        'role':"admin"
+        'role':email.contains("@admin")?"admin":"client"
       },
 
     );
