@@ -138,7 +138,7 @@ class _TripHistoryState extends State<TripHistory> {
                         ),
                         child: Text(
                           "Confirmed",
-                          style: TextStyle(fontSize: 15),
+                          style: TextStyle(fontSize: 10),
                         ),
                       ),
                     ),
@@ -156,7 +156,7 @@ class _TripHistoryState extends State<TripHistory> {
                         ),
                         child: Text(
                           "Cancelled",
-                          style: TextStyle(fontSize: 15),
+                          style: TextStyle(fontSize: 10),
                         ),
                       ),
                     ),
@@ -174,7 +174,7 @@ class _TripHistoryState extends State<TripHistory> {
                         ),
                         child: Text(
                           "Completed",
-                          style: TextStyle(fontSize: 15),
+                          style: TextStyle(fontSize: 10),
                         ),
                       ),
                     ),
@@ -264,10 +264,24 @@ class _TripHistoryState extends State<TripHistory> {
                                             snapshot.data ?? [];
 
                                         return Row(
+                                          spacing: confirmedTripPlaces[0]["image_url"]!=null? 10:0,
                                           children: [
-                                            Image.asset(
-                                              "assets/images/pickme_small.png",
-                                            ),
+
+
+                                            confirmedTripPlaces[0]["image_url"]!=null?
+                                            Container(
+                                                decoration: BoxDecoration(
+                                                    borderRadius: BorderRadius.circular(15)
+                                                ),
+                                                clipBehavior: Clip.antiAlias,
+                                                width: 90,
+                                                height: 90,
+                                                child: Image.network(confirmedTripPlaces[0]["image_url"],fit: BoxFit.fill,))
+                                                :
+                                        Image.asset(
+                                          "assets/images/pickme_small.png",
+                                        ),
+
                                             Expanded(
                                               child: Column(
                                                 spacing: 5,
@@ -423,7 +437,19 @@ class _TripHistoryState extends State<TripHistory> {
                                             snapshot.data ?? [];
 
                                         return Row(
+                                          spacing:cancelledTripPlaces[0]["image_url"]!=null?10:0 ,
                                           children: [
+
+                                            cancelledTripPlaces[0]["image_url"]!=null?
+                                            Container(
+                                                decoration: BoxDecoration(
+                                                    borderRadius: BorderRadius.circular(15)
+                                                ),
+                                                clipBehavior: Clip.antiAlias,
+                                                width: 90,
+                                                height: 90,
+                                                child: Image.network(cancelledTripPlaces[0]["image_url"],fit: BoxFit.fill,))
+                                                :
                                             Image.asset(
                                               "assets/images/pickme_small.png",
                                             ),
@@ -552,7 +578,18 @@ class _TripHistoryState extends State<TripHistory> {
                                             snapshot.data ?? [];
 
                                         return Row(
+                                          spacing: completeTripPlaces[0]["image_url"]!=null?10:0,
                                           children: [
+                                            completeTripPlaces[0]["image_url"]!=null?
+                                            Container(
+                                              decoration: BoxDecoration(
+                                                borderRadius: BorderRadius.circular(15)
+                                              ),
+                                                clipBehavior: Clip.antiAlias,
+                                                width: 90,
+                                                height: 90,
+                                                child: Image.network(completeTripPlaces[0]["image_url"],fit: BoxFit.fill,))
+                                                :
                                             Image.asset(
                                               "assets/images/pickme_small.png",
                                             ),
