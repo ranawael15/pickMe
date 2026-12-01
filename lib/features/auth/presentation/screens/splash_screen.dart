@@ -37,18 +37,11 @@ class _SplashScreenState extends State<SplashScreen> {
         return;
       }
 
-      final name = user.userMetadata?['full_name']?.toString();
-
-      final userName = (name == null || name.trim().isEmpty)
-          ? (user.email ?? '').split('@').first
-          : name.trim();
-
       final isAdmin = (user.email ?? '').toLowerCase().contains('@admin');
 
       Navigator.pushReplacementNamed(
         context,
         isAdmin ? '/admin' : '/home',
-        arguments: userName,
       );
     } catch (e) {
       if (!mounted) return;
