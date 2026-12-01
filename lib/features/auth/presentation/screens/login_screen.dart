@@ -7,6 +7,7 @@ import 'package:pick_me/features/auth/logic/provider/auth_provider.dart';
 
 import 'package:pick_me/features/auth/presentation/screens/register_Screen.dart';
 import 'package:pick_me/features/auth/presentation/widgets/input_field_widget.dart';
+import 'package:pick_me/features/auth/services/jwt_service.dart';
 import 'package:provider/provider.dart';
 
 import '../../services/auth_service.dart';
@@ -41,6 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final authProvider=Provider.of<AuthProvider>(context);
+    final JwtService _jwtService = JwtService();
 
     Future<void> _submitForm() async {
       if (!_formKey.currentState!.validate()) {
@@ -63,6 +65,16 @@ class _LoginScreenState extends State<LoginScreen> {
         await _authService.saveRememberMe(checkBox);
 
         final isAdmin = (user.email ?? '').toLowerCase().contains('@admin');
+        final role = isAdmin ? 'admin' : 'client';
+
+        final token = await _jwtService.generateToken(
+          userId: user.id,
+          email: user.email ?? '',
+          role: role,
+        );
+
+        await _jwtService.saveToken(token);
+
 
         if (!mounted) return;
 

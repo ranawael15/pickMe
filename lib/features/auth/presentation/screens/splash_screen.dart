@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pick_me/features/auth/services/jwt_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../services/auth_service.dart';
@@ -12,6 +13,8 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   final authService = AuthService();
+  final JwtService _jwtService = JwtService();
+
 
   @override
   void initState() {
@@ -19,34 +22,93 @@ class _SplashScreenState extends State<SplashScreen> {
     checkUser();
   }
 
+
+
   Future<void> checkUser() async {
     try {
-      final isLoggedIn = await authService.checkRememberMe();
+      final isLoggedIn =
+      await authService.checkRememberMe();
 
       if (!mounted) return;
 
       if (!isLoggedIn) {
-        Navigator.pushReplacementNamed(context, '/login');
+        await _jwtService.removeToken();
+
+        if (!mounted) return;
+
+        Navigator.pushReplacementNamed(
+          context,
+          '/login',
+        );
+
         return;
       }
 
-      final user = Supabase.instance.client.auth.currentUser;
+      final user =
+          Supabase.instance.client.auth.currentUser;
 
       if (user == null) {
-        Navigator.pushReplacementNamed(context, '/login');
+        await _jwtService.removeToken();
+
+        if (!mounted) return;
+
+        Navigator.pushReplacementNamed(
+          context,
+          '/login',
+        );
+
         return;
       }
 
-      final isAdmin = (user.email ?? '').toLowerCase().contains('@admin');
+      final payload = await _jwtService.verifyToken();
+
+      if (payload == null) {
+        await authService.logout();
+
+        if (!mounted) return;
+
+        Navigator.pushReplacementNamed(
+          context,
+          '/login',
+        );
+
+        return;
+      }
+
+      if (payload['user_id'] != user.id) {
+        await authService.logout();
+        await _jwtService.removeToken();
+
+        if (!mounted) return;
+
+        Navigator.pushReplacementNamed(
+          context,
+          '/login',
+        );
+
+        return;
+      }
+
+      final role = payload['role'];
+
+
+      if (!mounted) return;
 
       Navigator.pushReplacementNamed(
         context,
-        isAdmin ? '/admin_main' : '/home',
+        role == 'admin' ? '/admin_main' : '/home',
       );
+
     } catch (e) {
+      await authService.logout();
+      await _jwtService.removeToken();
+
       if (!mounted) return;
 
-      Navigator.pushReplacementNamed(context, '/login');
+      Navigator.pushReplacementNamed(
+        context,
+        '/login',
+      );
     }
   }
 
