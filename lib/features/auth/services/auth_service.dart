@@ -187,14 +187,17 @@ class AuthService {
     return supabase.auth.currentSession != null;
   }
 
+
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
 
     await prefs.remove('remember_me');
     await prefs.remove('session_expiry');
+    await prefs.remove('custom_jwt');
 
     await supabase.auth.signOut();
   }
+
 
   Future<void> forgotPassword({required String email}) async {
     await supabase.auth.resetPasswordForEmail(email.trim());
